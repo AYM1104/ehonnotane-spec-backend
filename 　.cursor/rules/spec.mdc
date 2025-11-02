@@ -1,0 +1,44 @@
+---
+alwaysApply: false
+name: "Kiro-like Spec Workflow"
+version: "0.2"
+repoVar: "REPO"   # 例: AYM1104/ehonnotane-spec-backend（チャット側で宣言）
+---
+
+# 実行ポリシー
+- 各フェーズは **前フェーズMDを必読** → チェックリストを満たしたら次へ。
+- 成果物は `.cursor_workflow/*.md`。要件IDは `REQ-xxx`、ストーリーIDは `ST-xxx`。
+- Issue/PR/ブランチ規約：
+  - labels: `spec/phase:*`, `area/*`, `type/*`
+  - branch: `feat/<area>-<ST-id>`
+  - PRタイトル: `feat(<area>): <summary> [<ST-id>]`
+
+## 1. 要件定義 → `requirements.md`
+- 目的/対象/機能(REQ-*)/非機能(NFR-*)/制約/スコープ外/リスク
+- **承認チェック**：
+  - [ ] REQに一意ID/優先度/受入条件がある
+  - [ ] NFRにSLO数値（例: P95応答<300ms）がある
+
+## 2. 設計 → `design.md`
+- アーキ図/データ設計/IF仕様/エラー/監視・運用/セキュリティ
+- **トレーサビリティ表**（REQ-*/NFR-* → 設計項目）
+- **承認チェック**：
+  - [ ] 全REQ/NFRに対応設計がある
+  - [ ] 主要リスクに設計上の対策がある
+- 変更は `decisions.md`（ADR形式）に記録
+
+## 3. 実装計画 → `implementations.md`
+- エピック→`ST-*`（完了条件/見積/優先度/担当placeholder）
+- **承認チェック**：
+  - [ ] 全`ST-*`がREQ/NFRにマッピング
+  - [ ] ラベル/ブランチ/PR規約に沿った運用が記載
+
+## 4. Issue化（GitHub MCP）
+- `ST-*`ごとに Issue 作成（labels: `spec/phase:implement`, `area/*`, `type/feature`）
+- 可能なら Milestone/Project に紐付け
+- **承認チェック**：
+  - [ ] すべての`ST-*`にIssue番号が付いた
+
+## 5. 実行（実装〜PR）
+- ブランチ→実装→PR作成。PR本文に **REQ/NFR/`ST-*` を参照**。
+- CIで lint/format/test + 仕様リンク漏れを検出（将来拡張）
